@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Petualangan Coding Ceria - TK Fajar Ilahi Batu Aji</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF5722;
+            --primary-dark: #E64A19;
+            --secondary: #03A9F4;
+            --success: #4CAF50;
+            --warning: #FFEB3B;
+            --purple: #9C27B0;
+            --pink: #E91E63;
+            --bg-grad-1: #4FACFE;
+            --bg-grad-2: #00F2FE;
+            --text-dark: #263238;
+            --card-bg: #FFFFFF;
+            --radius-lg: 28px;
+            --radius-md: 18px;
+            --shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+            padding-bottom: 40px;
+        }
+
+        h1, h2, h3, h4, button {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Bilah Navigasi Atas */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .btn-nav {
+            border: none;
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        .btn-nav:active { transform: scale(0.95); }
+        .btn-home { background: #FFE082; color: #5D4037; }
+        .btn-sound { background: #B2EBF2; color: #006064; }
+
+        .score-badge {
+            background: #FFF3E0;
+            border: 2px solid #FFB74D;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #E65100;
+        }
+
+        /* Container Utama */
+        .app-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px 16px;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Halaman Pembuka */
+        #page-home {
+            text-align: center;
+            padding-top: 10px;
+        }
+
+        .school-badge {
+            display: inline-block;
+            background: #FFFFFF;
+            color: #0277BD;
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 12px;
+            border: 2px solid #81D4FA;
+        }
+
+        .teacher-badge {
+            font-size: 1.05rem;
+            color: #4A148C;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: #F3E5F5;
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 50px;
+        }
+
+        .main-title {
+            font-size: clamp(2.2rem, 5vw, 3.4rem);
+            color: #FFFFFF;
+            text-shadow: 3px 4px 0px rgba(0,0,0,0.15);
+            line-height: 1.2;
+            margin-bottom: 24px;
+        }
+
+        .main-title span {
+            color: #FFEB3B;
+        }
+
+        .robot-hero-box {
+            background: #FFFFFF;
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            max-width: 500px;
+            margin: 0 auto 30px;
+            box-shadow: var(--shadow);
+            border: 6px solid #FFD54F;
+            position: relative;
+        }
+
+        .robot-hero-box svg {
+            width: 180px;
+            height: 180px;
+            animation: floatRobot 3s ease-in-out infinite;
+        }
+
+        @keyframes floatRobot {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .robot-dialogue {
+            background: #FFF8E1;
+            border: 3px dashed #FFB300;
+            padding: 14px 20px;
+            border-radius: var(--radius-md);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #D84315;
+            margin-top: 14px;
+        }
+
+        .btn-primary {
+            background: #FF5722;
+            color: white;
+            border: none;
+            border-bottom: 6px solid #D84315;
+            padding: 20px 48px;
+            font-size: 1.6rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: all 0.15s;
+        }
+
+        .btn-primary:active {
+            transform: translateY(4px);
+            border-bottom-width: 2px;
+        }
+
+        .btn-bounce {
+            animation: bounceBtn 2s infinite;
+        }
+
+        @keyframes bounceBtn {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-8px); }
+            60% { transform: translateY(-4px); }
+        }
+
+        /* Menu Utama Pilihan Aktivitas */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        @media (max-width: 600px) {
+            .menu-grid { grid-template-columns: 1fr; }
+        }
+
+        .menu-card {
+            background: #FFFFFF;
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            border: 5px solid #CFD8DC;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .menu-card:hover {
+            transform: scale(1.03);
+            border-color: #FF7043;
+        }
+
+        .menu-card h3 {
+            font-size: 1.5rem;
+            color: #0277BD;
+            margin-top: 10px;
+        }
+
+        .menu-card p {
+            font-size: 1rem;
+            color: #546E7A;
+            margin-top: 6px;
+        }
+
+        /* Halaman Belajar Warna */
+        .page-title {
+            text-align: center;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: #FFFFFF;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+        }
+
+        .instruction-text {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #FFFDE7;
+            margin-bottom: 24px;
+            text-shadow: 1px 1px 0px rgba(0,0,0,0.1);
+        }
+
+        .colors-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 650px) {
+            .colors-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .color-card {
+            background: #FFFFFF;
+            border-radius: var(--radius-md);
+            padding: 18px 12px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            border: 4px solid #E0E0E0;
+            transition: transform 0.2s;
+        }
+
+        .color-card:hover { transform: scale(1.05); }
+        
+        .color-circle {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            border: 4px solid #FFFFFF;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .color-card h3 {
+            font-size: 1.3rem;
+            color: #37474F;
+        }
+
+        /* Halaman Simulasi Coding Langkah / Labirin */
+        .coding-arena {
+            background: #FFFFFF;
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            max-width: 650px;
+            margin: 0 auto 24px;
+            border: 6px solid #81C784;
+        }
+
+        .grid-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            max-width: 340px;
+            margin: 0 auto 20px;
+            background: #ECEFF1;
+            padding: 14px;
+            border-radius: 16px;
+        }
+
+        .grid-cell {
+            aspect-ratio: 1;
+            background: #FFFFFF;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            border: 3px solid #CFD8DC;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .grid-cell.target {
+            background: #C8E6C9;
+            border-color: #4CAF50;
+        }
+
+        .command-blocks-area {
+            background: #F5F5F5;
+            border: 3px dashed #BDBDBD;
+            border-radius: var(--radius-md);
+            padding: 16px;
+            min-height: 90px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
+
+        .cmd-chip {
+            background: #29B6F6;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            box-shadow: 0 3px 0 #0288D1;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            animation: popIn 0.2s ease;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.6); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .command-palette {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .btn-cmd {
+            background: #FFCA28;
+            border: none;
+            border-bottom: 5px solid #FFA000;
+            padding: 14px 20px;
+            border-radius: 14px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #4E342E;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .btn-cmd:active { transform: translateY(3px); border-bottom-width: 2px; }
+        .btn-run { background: #66BB6A; border-bottom-color: #388E3C; color: white; }
+        .btn-reset { background: #EF5350; border-bottom-color: #C62828; color: white; }
+
+        .feedback-banner {
+            text
